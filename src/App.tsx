@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Button } from "./components/ui/button";
 import { Card } from "./components/ui/card";
 import { ProgressMilestones } from "./components/ProgressMilestones";
@@ -106,16 +106,15 @@ export default function App() {
             {/* Header Section */}
             <div className="bg-gradient-to-br from-blue-500 to-purple-600 text-white px-6 pt-6 pb-8 rounded-b-3xl">
               <div className="mb-6">
-                <p className="text-blue-100 text-sm mb-1">November 2, 2025</p>
-                <h1 className="text-white text-2xl">Welcome back!</h1>
+                <h1 className="text-white text-2xl font-bold">Welcome back!</h1>
               </div>
 
               {/* Today's Workout Card */}
               <Card className="bg-white/10 backdrop-blur-md border-white/20 p-5">
                 <div className="flex items-start justify-between mb-4">
                   <div>
-                    <p className="text-white text-sm mb-1">Today's Session</p>
-                    <h2 className="text-white">Knee Recovery</h2>
+                    <p className="text-white text-lg mb-1">Today's Session</p>
+                    <h2 className="text-white text-base">Knee Recovery</h2>
                     <p className="text-blue-100 text-sm mt-2">4 exercises • 15 minutes</p>
                   </div>
                   <div className="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center">
@@ -144,12 +143,18 @@ export default function App() {
                 {todayWorkouts.map((exercise) => (
                   <Card key={exercise.id} className="p-4 hover:shadow-md transition-shadow">
                     <div className="flex items-center gap-4">
-                      <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                        <Activity className="w-6 h-6 text-blue-600" />
+                      <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0 overflow-hidden">
+                        <img 
+                          src={exercise.thumbnailUrl} 
+                          alt={exercise.name}
+                          className="w-full h-full object-cover"
+                        />
                       </div>
                       <div className="flex-1 min-w-0">
                         <p className="text-sm truncate">{exercise.name}</p>
-                        <p className="text-xs text-gray-600">{exercise.sets} sets × {exercise.reps}</p>
+                        <p className="text-xs text-gray-500 mt-0.5">{exercise.focus}</p>
+                        <p className="text-xs text-gray-500 mt-0.5">Equipment: {exercise.equipment}</p>
+                        <p className="text-xs text-gray-600 mt-1">{exercise.sets} sets × {exercise.reps}</p>
                       </div>
                       <ChevronRight className="w-5 h-5 text-gray-400 flex-shrink-0" />
                     </div>

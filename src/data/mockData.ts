@@ -13,6 +13,8 @@ export interface Exercise {
   reps: string;
   videoUrl: string;
   thumbnailUrl: string;
+  focus: string;
+  equipment: string;
 }
 
 export interface FeelingData {
@@ -51,39 +53,47 @@ export const milestones: Milestone[] = [
 export const todayWorkouts: Exercise[] = [
   {
     id: 1,
-    name: "Quad Stretch",
+    name: "Quad Sets",
     duration: "2 min",
     sets: 3,
-    reps: "30 sec hold",
-    videoUrl: "https://example.com/quad-stretch",
-    thumbnailUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&q=80",
+    reps: "10 sec hold, 10 reps",
+    videoUrl: "https://example.com/quad-sets",
+    thumbnailUrl: "https://images.unsplash.com/photo-1518611012118-696072aa579a?w=800&q=80",
+    focus: "Activating quadriceps muscles isometrically to rebuild strength without stressing the joint",
+    equipment: "None",
   },
   {
     id: 2,
-    name: "Hamstring Curls",
+    name: "Straight Leg Raises",
     duration: "3 min",
     sets: 3,
     reps: "12 reps",
-    videoUrl: "https://example.com/hamstring-curls",
-    thumbnailUrl: "https://images.unsplash.com/photo-1598971639058-fab3c3109a00?w=800&q=80",
+    videoUrl: "https://example.com/straight-leg-raises",
+    thumbnailUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&q=80",
+    focus: "Strengthening quadriceps and hip flexors while maintaining knee stability",
+    equipment: "None",
   },
   {
     id: 3,
-    name: "Knee Extensions",
+    name: "Heel Slides",
     duration: "3 min",
     sets: 3,
     reps: "15 reps",
-    videoUrl: "https://example.com/knee-extensions",
-    thumbnailUrl: "https://images.unsplash.com/photo-1599058917212-d750089bc07e?w=800&q=80",
+    videoUrl: "https://example.com/heel-slides",
+    thumbnailUrl: "https://images.unsplash.com/photo-1576678927484-cc907957088c?w=800&q=80",
+    focus: "Improving knee flexion range of motion and reducing stiffness",
+    equipment: "None",
   },
   {
     id: 4,
-    name: "Calf Raises",
+    name: "Terminal Knee Extensions",
     duration: "2 min",
     sets: 3,
     reps: "20 reps",
-    videoUrl: "https://example.com/calf-raises",
-    thumbnailUrl: "https://images.unsplash.com/photo-1434682881908-b43d0467b798?w=800&q=80",
+    videoUrl: "https://example.com/terminal-knee-extensions",
+    thumbnailUrl: "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=800&q=80",
+    focus: "Isolating end-range quadriceps activation to improve knee extension strength",
+    equipment: "Resistance band",
   },
 ];
 
@@ -96,25 +106,25 @@ export const initialFeelingData: FeelingData = {
 // Generate exercise-specific feeling data
 export const getExerciseFeelingData = (exerciseName: string): FeelingData => {
   const exerciseFeelings: Record<string, FeelingData> = {
-    "Quad Stretch": {
-      twoWeeksAgo: "The quad stretch was very uncomfortable with significant tightness and limited range of motion. You could barely hold the position for 10 seconds without sharp pain.",
-      current: "You can now hold the stretch for the full 30 seconds with only mild discomfort. The flexibility in your quadriceps has noticeably improved.",
-      threeWeeksProjection: "You'll be able to perform the quad stretch with no pain and potentially increase the hold time. Your overall leg flexibility will improve significantly.",
+    "Quad Sets": {
+      twoWeeksAgo: "Activating your quadriceps was very difficult and painful. You could barely feel the muscle contract, and even attempting the exercise caused sharp pain in your knee.",
+      current: "You're now able to clearly feel your quadriceps contracting during the hold. The isometric contraction feels stronger and more controlled, with minimal discomfort.",
+      threeWeeksProjection: "Your quadriceps activation will become automatic and strong. This foundational exercise will support all your other knee recovery progress.",
     },
-    "Hamstring Curls": {
-      twoWeeksAgo: "Hamstring curls caused sharp pain in your knee during the flexion movement. You could only manage 5-6 reps with minimal weight.",
-      current: "You're completing full sets of 12 reps with improved control. There's still some mild strain but the movement feels much smoother and more controlled.",
-      threeWeeksProjection: "You'll likely be able to increase resistance and perform the exercise with full confidence. The hamstring strength will support better knee stability.",
+    "Straight Leg Raises": {
+      twoWeeksAgo: "Lifting your leg straight was nearly impossible due to weakness and pain. You could only raise it a few inches before needing to stop.",
+      current: "You're completing full sets with improved control and range of motion. The quadriceps engagement is stronger, and you can lift your leg higher with better stability.",
+      threeWeeksProjection: "You'll be able to perform straight leg raises with full range and potentially add ankle weights. Your quadriceps strength will significantly improve.",
     },
-    "Knee Extensions": {
-      twoWeeksAgo: "Knee extensions triggered moderate pain at full extension. The weakness was evident and you struggled to maintain proper form throughout the set.",
-      current: "You're now able to complete 15 reps with better form. The quadriceps engagement feels stronger and the pain at extension has reduced to a mild discomfort.",
-      threeWeeksProjection: "Full extension will become pain-free with increased strength. You'll be ready to progress to more challenging variations of this exercise.",
+    "Heel Slides": {
+      twoWeeksAgo: "Bending your knee was extremely painful and limited. You could only slide your heel a few inches before sharp pain prevented further movement.",
+      current: "Your knee flexion has noticeably improved. You can slide your heel much closer to your body with less discomfort, and the movement feels smoother.",
+      threeWeeksProjection: "You'll achieve full knee flexion range of motion. Bending your knee will become pain-free and feel natural in all daily activities.",
     },
-    "Calf Raises": {
-      twoWeeksAgo: "Calf raises put uncomfortable pressure on your knee joint. You could only manage 10-12 reps before needing to stop due to knee instability.",
-      current: "You're completing all 20 reps with good balance. The knee feels more stable during the movement and you're able to focus on the calf muscle engagement.",
-      threeWeeksProjection: "You'll be able to perform single-leg calf raises with confidence. This will further improve your overall leg strength and balance.",
+    "Terminal Knee Extensions": {
+      twoWeeksAgo: "The end-range extension was very weak and painful. You struggled to fully straighten your knee, especially against resistance.",
+      current: "You're completing the full range of motion with better quadriceps control. The end-range strength is improving, and you can feel the muscles working more effectively.",
+      threeWeeksProjection: "Full knee extension will become strong and pain-free. You'll be able to increase resistance and this will translate to better walking and standing stability.",
     },
   };
 

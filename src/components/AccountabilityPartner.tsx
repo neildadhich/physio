@@ -1,4 +1,4 @@
-import { useState, type KeyboardEvent } from "react";
+import React, { useState, type KeyboardEvent } from "react";
 import { Button } from "./ui/button";
 import { Card } from "./ui/card";
 import { Input } from "./ui/input";
@@ -70,7 +70,6 @@ export function AccountabilityPartner({
   };
 
   const hasPartners = partners.length > 0;
-  const suggestionChips = ["Physiotherapist", "Training buddy", "Family member"];
 
   return (
     <div
@@ -99,18 +98,17 @@ export function AccountabilityPartner({
         }}
       >
         <div className="space-y-3">
-          <p className="text-sm font-medium uppercase tracking-[0.18em] text-white/70">
-            Stay motivated
+          <p 
+            className="font-medium uppercase tracking-[0.3em] text-white/70"
+            style={{ fontSize: '24px', lineHeight: '1.1' }}
+          >
+            Stay motivated 💪
           </p>
           <h1 className="text-[30px] font-semibold leading-[36px]">
             Share your progress with someone you trust
           </h1>
-          <p className="text-base text-white/85">
-            Send a light weekly recap so they can cheer you on while you recover.
-          </p>
         </div>
       </Card>
-
       <Card
         className="space-y-4 border border-transparent"
         style={{
@@ -121,9 +119,10 @@ export function AccountabilityPartner({
         }}
       >
         <div className="space-y-1">
-          <h2 className="text-base font-semibold text-slate-900">Invite a support partner</h2>
-          <p className="text-sm text-slate-500">
-            They’ll receive your weekly summaries and milestone highlights.
+          <h2 className="text-base font-semibold text-slate-900"
+          style={{ fontSize: '20px', paddingBottom: '8px'}}>Invite a support partner</h2>
+          <p className="text-sm text-slate-500"style={{marginBottom: '-14px'}}>
+            They’ll receive your weekly summaries and milestone highlights so they can cheer you on while you recover.
           </p>
         </div>
 
@@ -133,7 +132,10 @@ export function AccountabilityPartner({
               Email address
             </Label>
             <div className="relative mt-2">
-              <Mail className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+              <Mail 
+                className="absolute left-3 h-4 w-4 text-slate-400 pointer-events-none" 
+                style={{ top: '50%', transform: 'translateY(-50%)', left: '10px'}}
+              />
               <Input
                 id="partner-email"
                 type="email"
@@ -142,6 +144,7 @@ export function AccountabilityPartner({
                 onChange={(event) => setEmail(event.target.value)}
                 onKeyDown={handleKeyDown}
                 className="pl-10"
+                style={{ paddingLeft: '36px' }}
               />
             </div>
             {error && <p className="mt-2 text-xs font-medium text-red-600">{error}</p>}
@@ -174,7 +177,7 @@ export function AccountabilityPartner({
         </div>
       </Card>
 
-      {hasPartners ? (
+      {hasPartners && (
         <Card
           className="space-y-3 border border-transparent"
           style={{
@@ -215,35 +218,6 @@ export function AccountabilityPartner({
             ))}
           </div>
         </Card>
-      ) : (
-        <Card
-          className="space-y-4 border border-transparent"
-          style={{
-            background: surfaces.whiteCard.background,
-            borderRadius: surfaces.whiteCard.radius,
-            boxShadow: surfaces.whiteCard.shadow,
-            padding: surfaces.whiteCard.padding,
-          }}
-        >
-          <div className="space-y-1">
-            <h3 className="text-sm font-semibold text-slate-900">Need inspiration?</h3>
-            <p className="text-sm text-slate-500">Invite someone who can cheer you on:</p>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            {suggestionChips.map((chip) => (
-              <span
-                key={chip}
-                className="rounded-full border px-3 py-1 text-xs font-medium text-slate-600"
-                style={{
-                  borderColor: designTokens.palette.divider,
-                  background: designTokens.palette.canvas,
-                }}
-              >
-                {chip}
-              </span>
-            ))}
-          </div>
-        </Card>
       )}
 
       <Card
@@ -273,6 +247,26 @@ export function AccountabilityPartner({
             Upcoming focus areas and session reminders
           </li>
         </ul>
+      </Card>
+
+      <Card
+        className="space-y-3 border border-transparent"
+        style={{
+          background: surfaces.whiteCard.background,
+          borderRadius: surfaces.whiteCard.radius,
+          boxShadow: surfaces.whiteCard.shadow,
+          padding: surfaces.whiteCard.padding,
+        }}
+      >
+        <h3 className="text-sm font-semibold text-slate-900" style={{marginBottom: '-18px'}}>
+          What the email report looks like</h3>
+        <div className="rounded-lg border border-slate-200 overflow-hidden">
+          <img 
+            src="/supportExample.jpg" 
+            alt="Email report preview showing recovery progress summary, exercise completion, and encouragement options"
+            className="w-full h-auto"
+          />
+        </div>
       </Card>
 
       {showConfirmation && (
