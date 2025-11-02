@@ -70,11 +70,9 @@ export function AccountabilityPartner({
   };
 
   const hasPartners = partners.length > 0;
-  const suggestionChips = ["Physiotherapist", "Training buddy", "Family member"];
-
   return (
     <div
-      className="px-6 pt-6 pb-16 space-y-8"
+      className="px-6 pt-6 pb-16 space-y-10 sm:space-y-12"
       style={{ background: designTokens.palette.canvasAlt }}
     >
       {onBack && (
@@ -89,30 +87,15 @@ export function AccountabilityPartner({
         </Button>
       )}
 
-      <Card
-        className="text-white shadow-none border-none"
-        style={{
-          background: surfaces.gradientCard.background,
-          borderRadius: surfaces.gradientCard.radius,
-          boxShadow: surfaces.gradientCard.shadow,
-          padding: "28px",
-        }}
-      >
-        <div className="space-y-3">
-          <p className="text-sm font-medium uppercase tracking-[0.18em] text-white/70">
-            Stay motivated
-          </p>
-          <h1 className="text-[30px] font-semibold leading-[36px]">
-            Share your progress with someone you trust
-          </h1>
-          <p className="text-base text-white/85">
-            Send a light weekly recap so they can cheer you on while you recover.
-          </p>
-        </div>
-      </Card>
+      <div className="space-y-2">
+        <h1 className="text-3xl font-bold tracking-tight text-indigo-900">Support Partner</h1>
+        <p className="text-sm text-slate-600">
+          Keep a trusted partner in the loop so they can cheer you on while you recover.
+        </p>
+      </div>
 
       <Card
-        className="space-y-4 border border-transparent"
+        className="space-y-5 rounded-3xl border border-white/70"
         style={{
           background: surfaces.whiteCard.background,
           borderRadius: surfaces.whiteCard.radius,
@@ -122,9 +105,7 @@ export function AccountabilityPartner({
       >
         <div className="space-y-1">
           <h2 className="text-base font-semibold text-slate-900">Invite a support partner</h2>
-          <p className="text-sm text-slate-500">
-            They’ll receive your weekly summaries and milestone highlights.
-          </p>
+          <p className="text-sm text-slate-500">Send them your weekly summary so they can cheer you on.</p>
         </div>
 
         <div className="space-y-3">
@@ -132,8 +113,10 @@ export function AccountabilityPartner({
             <Label htmlFor="partner-email" className="text-xs font-medium uppercase tracking-wide text-slate-500">
               Email address
             </Label>
-            <div className="relative mt-2">
-              <Mail className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <div className="mt-3 flex items-center gap-3">
+              <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-blue-100 bg-blue-50/80 text-blue-600 shadow-sm shadow-blue-500/10">
+                <Mail className="h-4 w-4" />
+              </span>
               <Input
                 id="partner-email"
                 type="email"
@@ -141,7 +124,7 @@ export function AccountabilityPartner({
                 value={email}
                 onChange={(event) => setEmail(event.target.value)}
                 onKeyDown={handleKeyDown}
-                className="pl-10"
+                className="h-11 flex-1 rounded-2xl border border-slate-200 bg-slate-50/80 px-4 text-slate-700 placeholder:text-slate-400 focus:border-blue-300 focus:ring-2 focus:ring-blue-200"
               />
             </div>
             {error && <p className="mt-2 text-xs font-medium text-red-600">{error}</p>}
@@ -168,15 +151,13 @@ export function AccountabilityPartner({
             )}
           </Button>
 
-          <p className="text-xs text-slate-500">
-            We’ll only email them once a week, and you can remove them whenever you like.
-          </p>
+          <p className="text-xs text-slate-500">You can remove them any time.</p>
         </div>
       </Card>
 
-      {hasPartners ? (
+      {hasPartners && (
         <Card
-          className="space-y-3 border border-transparent"
+          className="space-y-3 rounded-3xl border border-white/70"
           style={{
             background: surfaces.whiteCard.background,
             borderRadius: surfaces.whiteCard.radius,
@@ -192,7 +173,7 @@ export function AccountabilityPartner({
             {partners.map((partnerEmail) => (
               <div
                 key={partnerEmail}
-                className="flex items-center justify-between rounded-lg border border-slate-200 bg-white px-4 py-3"
+                className="flex items-center justify-between rounded-2xl border border-slate-200 bg-white px-4 py-3"
               >
                 <div className="flex items-center gap-3">
                   <div className="flex h-9 w-9 items-center justify-center rounded-full bg-slate-100">
@@ -215,39 +196,10 @@ export function AccountabilityPartner({
             ))}
           </div>
         </Card>
-      ) : (
-        <Card
-          className="space-y-4 border border-transparent"
-          style={{
-            background: surfaces.whiteCard.background,
-            borderRadius: surfaces.whiteCard.radius,
-            boxShadow: surfaces.whiteCard.shadow,
-            padding: surfaces.whiteCard.padding,
-          }}
-        >
-          <div className="space-y-1">
-            <h3 className="text-sm font-semibold text-slate-900">Need inspiration?</h3>
-            <p className="text-sm text-slate-500">Invite someone who can cheer you on:</p>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            {suggestionChips.map((chip) => (
-              <span
-                key={chip}
-                className="rounded-full border px-3 py-1 text-xs font-medium text-slate-600"
-                style={{
-                  borderColor: designTokens.palette.divider,
-                  background: designTokens.palette.canvas,
-                }}
-              >
-                {chip}
-              </span>
-            ))}
-          </div>
-        </Card>
       )}
 
       <Card
-        className="space-y-3 border border-transparent"
+        className="space-y-4 rounded-3xl border border-white/70"
         style={{
           background: surfaces.whiteCard.background,
           borderRadius: surfaces.whiteCard.radius,
@@ -255,22 +207,21 @@ export function AccountabilityPartner({
           padding: surfaces.whiteCard.padding,
         }}
       >
-        <h3 className="text-sm font-semibold text-slate-900">What partners receive</h3>
-        <p className="text-sm text-slate-500">
-          We bundle updates so they stay in the loop without being overwhelmed.
+        <h3 className="text-sm font-semibold text-slate-900">Weekly summary preview</h3>
+        <p className="rounded-2xl bg-slate-50 p-4 text-sm text-slate-600">
+          “This week: recovery score up 5 points. Highlight – completed all stability drills with no swelling.
+          Next focus: add light single-leg balance holds. Keep cheering them on for the Tuesday session!”
         </p>
+        <h3 className="text-sm font-semibold text-slate-900">What partners receive</h3>
+        <p className="text-sm text-slate-500">They get one tidy summary each week.</p>
         <ul className="space-y-2 text-sm text-slate-600">
           <li className="flex items-start gap-2">
             <CheckCircle2 className="mt-0.5 h-4 w-4 text-slate-500" />
-            Weekly recovery score and milestone wins
+            Recovery score + milestone wins
           </li>
           <li className="flex items-start gap-2">
             <CheckCircle2 className="mt-0.5 h-4 w-4 text-slate-500" />
-            Encouragement prompts they can send back
-          </li>
-          <li className="flex items-start gap-2">
-            <CheckCircle2 className="mt-0.5 h-4 w-4 text-slate-500" />
-            Upcoming focus areas and session reminders
+            A nudge on what’s next
           </li>
         </ul>
       </Card>

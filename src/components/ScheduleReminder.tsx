@@ -34,29 +34,26 @@ export function ScheduleReminder() {
       style={{ background: designTokens.palette.canvasAlt }}
     >
       <Card
-        className="text-white border-none shadow-none"
+        className="relative overflow-hidden border border-white/30 text-white shadow-2xl shadow-blue-900/30"
         style={{
           background: surfaces.gradientCard.background,
-          borderRadius: surfaces.gradientCard.radius,
-          boxShadow: surfaces.gradientCard.shadow,
-          padding: "28px",
+          borderRadius: "32px",
+          padding: "32px 32px 52px",
         }}
       >
-        <div className="space-y-2">
-          <p className="text-sm font-medium uppercase tracking-[0.18em] text-white/70">
-            Keep momentum
-          </p>
-          <h1 className="text-[30px] font-semibold leading-[36px]">
+        <div className="absolute inset-x-12 bottom-8 h-24 rounded-full bg-white/40 blur-2xl" />
+        <div className="relative space-y-3">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-semibold leading-tight tracking-tight text-white">
             Schedule a check-in call
           </h1>
-          <p className="text-base text-white/85">
+          <p className="text-base text-white/80">
             Pick a day and time for RecoverAI to nudge you before physio.
           </p>
         </div>
       </Card>
 
       <Card
-        className="space-y-5 border-none"
+        className="-mt-10 space-y-6 border border-white/70 shadow-xl shadow-slate-900/10"
         style={{
           background: surfaces.whiteCard.background,
           borderRadius: surfaces.whiteCard.radius,
@@ -122,12 +119,12 @@ export function ScheduleReminder() {
         </div>
 
         <div className="space-y-3">
-          <div className="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-600">
+          <div className="rounded-2xl border border-slate-200/80 bg-slate-50/90 px-4 py-3 text-sm text-slate-600 shadow-inner shadow-slate-200/50">
             Next call • {upcomingCopy}
           </div>
           <Button
             onClick={handleSave}
-            className="w-full text-white"
+            className="w-full rounded-full text-white shadow-lg shadow-blue-500/30 transition hover:shadow-blue-500/45"
             style={{
               background: designTokens.button.primary.background,
               height: designTokens.button.pillHeight,
@@ -146,4 +143,3 @@ export function ScheduleReminder() {
     </div>
   );
 }
-

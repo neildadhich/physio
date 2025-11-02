@@ -13,6 +13,8 @@ export interface Exercise {
   reps: string;
   videoUrl: string;
   thumbnailUrl: string;
+  focus: string;
+  equipment: string;
 }
 
 export interface FeelingData {
@@ -51,39 +53,47 @@ export const milestones: Milestone[] = [
 export const todayWorkouts: Exercise[] = [
   {
     id: 1,
-    name: "Quad Stretch",
-    duration: "2 min",
+    name: "Heel Slides",
+    duration: "3 min",
     sets: 3,
-    reps: "30 sec hold",
-    videoUrl: "https://example.com/quad-stretch",
-    thumbnailUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&q=80",
+    reps: "10 slow reps",
+    videoUrl: "https://example.com/heel-slides",
+    thumbnailUrl: "https://images.unsplash.com/photo-1605296867304-46d5465a13f1?w=800&q=80",
+    focus: "Mobility",
+    equipment: "Slider or towel",
   },
   {
     id: 2,
-    name: "Hamstring Curls",
-    duration: "3 min",
+    name: "Quad Sets",
+    duration: "2 min",
     sets: 3,
-    reps: "12 reps",
-    videoUrl: "https://example.com/hamstring-curls",
-    thumbnailUrl: "https://images.unsplash.com/photo-1598971639058-fab3c3109a00?w=800&q=80",
+    reps: "12 squeezes",
+    videoUrl: "https://example.com/quad-sets",
+    thumbnailUrl: "https://images.unsplash.com/photo-1554284126-aa88f22d8b74?auto=format&fit=crop&w=800&q=80",
+    focus: "Activation",
+    equipment: "No equipment",
   },
   {
     id: 3,
-    name: "Knee Extensions",
+    name: "Straight Leg Raises",
     duration: "3 min",
     sets: 3,
-    reps: "15 reps",
-    videoUrl: "https://example.com/knee-extensions",
-    thumbnailUrl: "https://images.unsplash.com/photo-1599058917212-d750089bc07e?w=800&q=80",
+    reps: "12 lifts",
+    videoUrl: "https://example.com/straight-leg-raises",
+    thumbnailUrl: "https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=800&q=80",
+    focus: "Strength",
+    equipment: "Light ankle weight",
   },
   {
     id: 4,
-    name: "Calf Raises",
-    duration: "2 min",
+    name: "Hamstring Stretch",
+    duration: "3 min",
     sets: 3,
-    reps: "20 reps",
-    videoUrl: "https://example.com/calf-raises",
-    thumbnailUrl: "https://images.unsplash.com/photo-1434682881908-b43d0467b798?w=800&q=80",
+    reps: "30 sec hold",
+    videoUrl: "https://example.com/hamstring-stretch",
+    thumbnailUrl: "https://images.unsplash.com/photo-1556817411-31ae72fa3ea0?w=800&q=80",
+    focus: "Flexibility",
+    equipment: "Strap or towel",
   },
 ];
 
@@ -96,25 +106,25 @@ export const initialFeelingData: FeelingData = {
 // Generate exercise-specific feeling data
 export const getExerciseFeelingData = (exerciseName: string): FeelingData => {
   const exerciseFeelings: Record<string, FeelingData> = {
-    "Quad Stretch": {
-      twoWeeksAgo: "The quad stretch was very uncomfortable with significant tightness and limited range of motion. You could barely hold the position for 10 seconds without sharp pain.",
-      current: "You can now hold the stretch for the full 30 seconds with only mild discomfort. The flexibility in your quadriceps has noticeably improved.",
-      threeWeeksProjection: "You'll be able to perform the quad stretch with no pain and potentially increase the hold time. Your overall leg flexibility will improve significantly.",
+    "Heel Slides": {
+      twoWeeksAgo: "Knee bending felt stiff and uncomfortable, and you could only manage a handful of reps before the joint tightened.",
+      current: "The glide is smoother and you can bend further without sharp pain, though the last few degrees still feel tight.",
+      threeWeeksProjection: "You should reach near full flexion with minimal stiffness, making daily movements like stairs easier.",
     },
-    "Hamstring Curls": {
-      twoWeeksAgo: "Hamstring curls caused sharp pain in your knee during the flexion movement. You could only manage 5-6 reps with minimal weight.",
-      current: "You're completing full sets of 12 reps with improved control. There's still some mild strain but the movement feels much smoother and more controlled.",
-      threeWeeksProjection: "You'll likely be able to increase resistance and perform the exercise with full confidence. The hamstring strength will support better knee stability.",
+    "Quad Sets": {
+      twoWeeksAgo: "It was hard to squeeze the thigh without the kneecap feeling irritated, and the quad fatigued quickly.",
+      current: "You can hold a strong contraction with better control, and the knee feels steadier when you stand.",
+      threeWeeksProjection: "You’ll build enough activation to progress to weight-bearing strength drills confidently.",
     },
-    "Knee Extensions": {
-      twoWeeksAgo: "Knee extensions triggered moderate pain at full extension. The weakness was evident and you struggled to maintain proper form throughout the set.",
-      current: "You're now able to complete 15 reps with better form. The quadriceps engagement feels stronger and the pain at extension has reduced to a mild discomfort.",
-      threeWeeksProjection: "Full extension will become pain-free with increased strength. You'll be ready to progress to more challenging variations of this exercise.",
+    "Straight Leg Raises": {
+      twoWeeksAgo: "Lifting the leg caused pulling around the kneecap and you needed support from your opposite leg.",
+      current: "You’re lifting smoothly with only mild effort, and the knee stays quiet throughout the movement.",
+      threeWeeksProjection: "You’ll add resistance without irritation, boosting front-of-thigh strength for walking and stairs.",
     },
-    "Calf Raises": {
-      twoWeeksAgo: "Calf raises put uncomfortable pressure on your knee joint. You could only manage 10-12 reps before needing to stop due to knee instability.",
-      current: "You're completing all 20 reps with good balance. The knee feels more stable during the movement and you're able to focus on the calf muscle engagement.",
-      threeWeeksProjection: "You'll be able to perform single-leg calf raises with confidence. This will further improve your overall leg strength and balance.",
+    "Hamstring Stretch": {
+      twoWeeksAgo: "The stretch tugged uncomfortably at the back of your knee, so you had to stop early.",
+      current: "You can now hold the stretch for the full time with a gentle pull and less morning stiffness.",
+      threeWeeksProjection: "Expect a longer, easier stretch and better knee comfort when you first get moving each day.",
     },
   };
 
