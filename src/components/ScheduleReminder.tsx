@@ -44,7 +44,7 @@ export function ScheduleReminder() {
       >
         <div className="space-y-2">
           <p className="text-sm font-medium uppercase tracking-[0.18em] text-white/70"
-          style={{ fontSize: '24px', lineHeight: '1.5' }}
+          style={{ fontSize: '24px', lineHeight: '1.5'}}
           >
             Keep momentum ⚡
           </p>
@@ -52,7 +52,7 @@ export function ScheduleReminder() {
           style={{lineHeight: '1.3' }}>
             Schedule a check-in call
           </h1>
-          <p className="text-base text-white/85" style={{marginBottom: '-18px', marginTop: '10px', lineHeight: '1.2' }}>
+          <p className="text-base text-white/85" style={{marginTop: '10px', lineHeight: '1.2' }}>
             Pick a day and time for RecoverAI to nudge you before physio.
           </p>
         </div>
